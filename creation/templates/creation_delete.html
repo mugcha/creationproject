@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Creation Detail{% endblock  %}
+        {% block contents %}
+        <br>
+        <div class="container">
+            <dev class="row">
+                <div class="col offset-3">
+                    <form method="POST">
+                        <br>
+                        <p>削除してもよろしいですか？</p>
+                        {% csrf_token %}
+                        <button class="btn-primary my-2"
+                            type="submit">削除します</button>
+                        <a href="{% url 'creation:creation_detail' object.pk %}"
+                        class="btn btn-secondary my-2">キャンセルします</a>
+                </div>
+            </div>
+        </div>
+        {% endblock  %}
